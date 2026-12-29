@@ -9,7 +9,7 @@ A receiver that fails twice: the callback gets 500, 500, then 200, and every try
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TB
     C([Client]) -- "/sync" --> S["Do the work<br/>while you wait"] --> A([Answer in<br/>the reply])
     C -- "/async" --> Q["Save it, queue it,<br/>reply 'accepted'"] --> W["A worker does<br/>the same work"] --> D["Send a signed<br/>callback,<br/>retry if it fails"] --> R([Your server])
 ```
